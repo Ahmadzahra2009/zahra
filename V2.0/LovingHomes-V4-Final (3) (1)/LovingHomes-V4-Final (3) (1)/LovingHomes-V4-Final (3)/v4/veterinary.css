@@ -1,0 +1,7 @@
+/* VETERINARY.CSS */
+.emergency-banner{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.22);border-radius:var(--r-lg);padding:1.8rem 2rem;margin-bottom:2.8rem;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+.em-icon{font-size:2.4rem;color:#22c55e;flex-shrink:0}
+.em-body h3{font-weight:700;color:#22c55e;margin-bottom:.25rem}
+.em-body p{color:var(--txt-m);font-size:.84rem}
+.em-btn{margin-right:auto;flex-shrink:0}
+@media(max-width:600px){.em-btn{margin-right:0;width:100%}}

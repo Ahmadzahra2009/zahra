@@ -1,0 +1,7 @@
+/* SERVICES.CSS */
+.svc-card{padding:2.4rem;display:flex;gap:1.4rem}
+.svc-icon{flex-shrink:0}
+.svc-body h3{font-weight:700;margin-bottom:.45rem}
+.svc-body p{color:var(--txt-m);font-size:.86rem;line-height:1.82}
+.svc-link{display:inline-flex;align-items:center;gap:.38rem;margin-top:.85rem;color:var(--gold);font-size:.82rem;font-weight:600;transition:var(--t)}
+.svc-link:hover{color:var(--gold-lt);gap:.55rem}

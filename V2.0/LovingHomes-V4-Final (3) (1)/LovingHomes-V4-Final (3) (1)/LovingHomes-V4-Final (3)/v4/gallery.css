@@ -1,0 +1,8 @@
+/* GALLERY.CSS */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.g-item{border-radius:var(--r);overflow:hidden;height:220px;position:relative;cursor:pointer}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.g-item:hover img{transform:scale(1.06)}
+.g-item .g-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,12,20,.85),transparent);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:.85rem}
+.g-item:hover .g-ov{opacity:1}
+.g-item .g-lbl{font-size:.78rem;font-weight:600;color:#fff}

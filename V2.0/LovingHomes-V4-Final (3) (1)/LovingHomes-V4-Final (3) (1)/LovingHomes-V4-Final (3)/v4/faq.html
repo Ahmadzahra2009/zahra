@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving Homes | الأسئلة الشائعة</title>
+  <meta name="description" content="Loving Homes — منتجع الحيوانات الأليفة الأول في المنطقة">
+  <meta property="og:title" content="Loving Homes | الأسئلة الشائعة">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="faq.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+<div id="nav-progress"></div>
+
+<!-- Lightbox (gallery) -->
+<div id="lightbox" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s" class="">
+  <button class="lb-close" style="position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:40px;height:40px;border-radius:10px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="fas fa-times"></i></button>
+  <button id="lbPrev" style="position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="fas fa-chevron-right"></i></button>
+  <button id="lbNext" style="position:absolute;left:1.5rem;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="fas fa-chevron-left"></i></button>
+  <img id="lbImg" src="" alt="" style="max-width:90vw;max-height:85vh;border-radius:14px;object-fit:contain;transition:opacity .25s">
+  <p id="lbCap" style="position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.84rem"></p>
+</div>
+
+<!-- Settings Panel -->
+<div class="settings-panel" id="settPanel">
+  <button class="settings-close" id="settClose" title="إغلاق"><i class="fas fa-times"></i></button>
+  <div class="settings-title"><i class="fas fa-sliders-h"></i> إعدادات العرض</div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-text-height"></i> حجم الخط</span>
+    <div class="font-btns">
+      <button class="font-btn" data-size="small"><span>A</span><small>صغير</small></button>
+      <button class="font-btn active" data-size="medium"><span>A</span><small>متوسط</small></button>
+      <button class="font-btn" data-size="large"><span>A</span><small>كبير</small></button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-palette"></i> لون التمييز</span>
+    <div class="color-grid">
+      <div class="color-swatch active" data-color="gold" style="background:linear-gradient(135deg,#c8a27b,#d4af37)" title="ذهبي"></div>
+      <div class="color-swatch" data-color="blue" style="background:linear-gradient(135deg,#5b8dee,#3b7dd8)" title="أزرق"></div>
+      <div class="color-swatch" data-color="green" style="background:linear-gradient(135deg,#4caf9e,#2e9e8b)" title="أخضر"></div>
+      <div class="color-swatch" data-color="purple" style="background:linear-gradient(135deg,#9c6fde,#7a4ec4)" title="بنفسجي"></div>
+      <div class="color-swatch" data-color="rose" style="background:linear-gradient(135deg,#e07b8e,#c45a6e)" title="وردي"></div>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-adjust"></i> المظهر والوضع</span>
+    <div class="theme-btns">
+      <button class="theme-btn active" data-theme="dark"><i class="fas fa-moon"></i> داكن</button>
+      <button class="theme-btn" data-theme="light"><i class="fas fa-sun"></i> فاتح</button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-font"></i> نوع الخط</span>
+    <div class="theme-btns" style="flex-wrap:wrap;gap:.4rem">
+      <button class="family-btn active" data-family="Cairo">Cairo</button>
+      <button class="family-btn" data-family="Almarai">Almarai</button>
+      <button class="family-btn" data-family="Tajawal">Tajawal</button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-magic"></i> خيارات إضافية</span>
+    
+    <label class="switch-item" for="animToggle">
+      <div class="switch-text">
+        <span class="switch-title">تفعيل الحركات</span>
+        <span class="switch-desc">تأثيرات الظهور والانتقالات</span>
+      </div>
+      <div class="switch">
+        <input type="checkbox" id="animToggle" checked>
+        <span class="slider"></span>
+      </div>
+    </label>
+
+    <label class="switch-item" for="contrastToggle">
+      <div class="switch-text">
+        <span class="switch-title">تباين عالٍ</span>
+        <span class="switch-desc">وضوح أفضل للنصوص</span>
+      </div>
+      <div class="switch">
+        <input type="checkbox" id="contrastToggle">
+        <span class="slider"></span>
+      </div>
+    </label>
+  </div>
+  
+  <button class="reset-btn" id="settReset"><i class="fas fa-undo"></i> استعادة الإعدادات الافتراضية</button>
+</div>
+
+<div class="nav-ov" id="navOv"></div>
+<nav class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🐾</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-en">Loving Homes</span>
+        <span class="nav-logo-ar">لافينغ هومز</span>
+      </div>
+    </a>
+
+    <div class="nav-search-wrap">
+      <input type="text" id="navSearch" class="nav-search-input" placeholder="ابحث في الموقع..." autocomplete="off">
+      <button class="nav-search-btn"><i class="fas fa-search"></i></button>
+      <div class="nav-search-results" id="navSearchResults"></div>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+      <div class="hbg"><span></span><span></span><span></span></div>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html"><i class="fas fa-home nav-ic"></i>الرئيسية</a></li>
+      <li><a href="about.html"><i class="fas fa-paw nav-ic"></i>من نحن</a></li>
+      <li><a href="services.html"><i class="fas fa-concierge-bell nav-ic"></i>الخدمات</a></li>
+      <li class="has-dd">
+        <a href="packages.html"><i class="fas fa-crown nav-ic"></i>الحزم<i class="fas fa-chevron-down ddarrow"></i></a>
+        <ul class="dd-menu">
+          <li><a href="packages.html#premium"><span class="dd-ic"><i class="fas fa-star"></i></span>الباقة المميزة</a></li>
+          <li><a href="packages.html#classic"><span class="dd-ic"><i class="fas fa-gem"></i></span>الكلاسيكية</a></li>
+          <li><a href="packages.html#daycare"><span class="dd-ic"><i class="fas fa-sun"></i></span>باقة اليوم</a></li>
+          <li><a href="packages.html#custom"><span class="dd-ic"><i class="fas fa-sliders-h"></i></span>مخصصة</a></li>
+        </ul>
+      </li>
+      <li><a href="facilities.html"><i class="fas fa-building nav-ic"></i>المرافق</a></li>
+      <li class="has-dd">
+        <a href="grooming.html"><i class="fas fa-cut nav-ic"></i>العناية<i class="fas fa-chevron-down ddarrow"></i></a>
+        <ul class="dd-menu">
+          <li><a href="grooming.html"><span class="dd-ic"><i class="fas fa-shower"></i></span>الحلاقة والمنتجع</a></li>
+          <li><a href="veterinary.html"><span class="dd-ic"><i class="fas fa-stethoscope"></i></span>الخدمات البيطرية</a></li>
+          <li><a href="training.html"><span class="dd-ic"><i class="fas fa-dumbbell"></i></span>التدريب</a></li>
+        </ul>
+      </li>
+      <li><a href="testimonials.html"><i class="fas fa-comments nav-ic"></i>التقييمات</a></li>
+      <li><a href="gallery.html"><i class="fas fa-images nav-ic"></i>المعرض</a></li>
+      <li><a href="videos.html"><i class="fas fa-video nav-ic"></i>الفيديوهات</a></li>
+      <li><a href="map.html"><i class="fas fa-map-marker-alt nav-ic"></i>الموقع</a></li>
+      <li><a href="faq.html"><i class="fas fa-question-circle nav-ic"></i>FAQ</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope nav-ic"></i>تواصل</a></li>
+      <li class="mob-cta"><a href="booking.html" class="nav-book-btn"><i class="fas fa-calendar-check"></i>احجز الآن</a></li>
+    </ul>
+
+    <button class="nav-settings-btn" id="settBtn" title="الإعدادات"><i class="fas fa-cog"></i></button>
+    <div class="nav-cta"><a href="booking.html" class="nav-book-btn"><i class="fas fa-calendar-check"></i>احجز الآن</a></div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <span class="sec-label"><i class="fas fa-question-circle"></i> FAQ</span>
+  <h1 class="sec-title" data-reveal style="font-size:clamp(2.2rem,5.5vw,3.8rem)">كل ما تريد معرفته</h1>
+  <p class="sec-desc" data-reveal data-d="2">إجابات شاملة على أكثر الأسئلة التي تصلنا</p>
+  <div class="breadcrumb" data-reveal data-d="3"><a href="index.html">الرئيسية</a> <span class="sep"><i class="fas fa-chevron-left" style="font-size:.52rem"></i></span> <span style="color:var(--txt-m)">FAQ</span></div>
+</section>
+<div class="section" style="padding-top:2rem">
+  <div class="faq-search-wrap" data-reveal>
+    <i class="fas fa-search"></i>
+    <input type="text" id="faqSearch" class="form-input" placeholder="ابحث في الأسئلة..." style="width:100%;background:var(--bg-card);border:1px solid var(--bdr);border-radius:var(--r-pill);padding:.7rem 2.6rem .7rem 1rem;color:var(--txt);font-family:inherit;font-size:.88rem;outline:none" autocomplete="off">
+  </div>
+  <div class="faq-filters" data-reveal>
+    <button class="btn btn-gold faq-filter" data-cat="all">الكل</button>
+    <button class="btn btn-ghost faq-filter" data-cat="booking">الحجز</button>
+    <button class="btn btn-ghost faq-filter" data-cat="care">الرعاية</button>
+    <button class="btn btn-ghost faq-filter" data-cat="facilities">المرافق</button>
+    <button class="btn btn-ghost faq-filter" data-cat="prices">الأسعار</button>
+  </div>
+  <div class="faq-list">
+<div class="faq-item" data-cat="booking" data-reveal data-d="1">
+  <div class="faq-q"><span>كيف يمكنني الحجز في Loving Homes؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">يمكنك الحجز عبر نموذج الحجز في موقعنا، أو بالتواصل معنا عبر واتساب أو الهاتف. سنتواصل معك لتأكيد الحجز خلال دقائق.</div></div>
+</div>
+<div class="faq-item" data-cat="booking" data-reveal data-d="2">
+  <div class="faq-q"><span>هل يمكن إلغاء الحجز؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">يمكن الإلغاء بدون رسوم حتى 24 ساعة قبل موعد الإقامة. الإلغاء خلال 24 ساعة يستحق 50% من قيمة الحجز.</div></div>
+</div>
+<div class="faq-item" data-cat="care" data-reveal data-d="3">
+  <div class="faq-q"><span>هل المنتجع مفتوح 24 ساعة؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">نعم، Loving Homes مفتوح 24 ساعة، 7 أيام في الأسبوع طوال العام. فريقنا دائماً حاضر لرعاية حيوانك.</div></div>
+</div>
+<div class="faq-item" data-cat="care" data-reveal data-d="4">
+  <div class="faq-q"><span>هل يمكنني متابعة حيواني أثناء إقامته؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">نعم، نوفر كاميرات HD للمراقبة المباشرة عبر التطبيق. إضافةً إلى تقارير يومية وصور مرسلة عبر واتساب.</div></div>
+</div>
+<div class="faq-item" data-cat="care" data-reveal data-d="5">
+  <div class="faq-q"><span>ماذا يحدث في حالات الطوارئ الطبية؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">لدينا فريق بيطري متخصص على مدار الساعة. في الحوادث الطارئة، نتواصل مع أصحاب الحيوانات فوراً.</div></div>
+</div>
+<div class="faq-item" data-cat="facilities" data-reveal data-d="6">
+  <div class="faq-q"><span>هل يمكنني رؤية المنتجع قبل الحجز؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">بالتأكيد! نرحب بزيارتكم لجولة في المرافق في أي وقت. يمكنك أيضاً مشاهدة الجولة الافتراضية عبر الفيديو.</div></div>
+</div>
+<div class="faq-item" data-cat="facilities" data-reveal data-d="1">
+  <div class="faq-q"><span>هل تقبلون جميع أنواع الحيوانات؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">نستقبل الكلاب والقطط من جميع السلالات والأحجام والأعمار. لدينا أجنحة مخصصة حسب الحجم.</div></div>
+</div>
+<div class="faq-item" data-cat="prices" data-reveal data-d="2">
+  <div class="faq-q"><span>هل تقدمون وجبات حسب احتياجات حيواني؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">بالتأكيد! نقدم وجبات مخصصة حسب عمر وسلالة وحالة حيوانك الصحية. يمكنك إحضار طعاماً خاصاً أيضاً.</div></div>
+</div>
+<div class="faq-item" data-cat="prices" data-reveal data-d="3">
+  <div class="faq-q"><span>هل خدمة التوصيل مجانية؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">الخدمة مجانية مع الباقة المميزة، ورمزية مع باقات أخرى. متاحة في جميع أنحاء هونج كونج وجميع المناطق.</div></div>
+</div>
+<div class="faq-item" data-cat="prices" data-reveal data-d="4">
+  <div class="faq-q"><span>هل يجب تحديث تطعيمات حيواني؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">نعم، يشترط أن تكون جميع التطعيمات الأساسية محدثة. إذا كانت منتهية، يمكن لفريقنا البيطري تقديمها.</div></div>
+</div>
+<div class="faq-item" data-cat="care" data-reveal data-d="5">
+  <div class="faq-q"><span>كيف تتعاملون مع الحيوانات العدوانية؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">لدينا متخصصون في السلوك الحيواني يتعاملون مع كل حالة بأسلوب مناسب. يُرجى الإفصاح عند الحجز.</div></div>
+</div>
+<div class="faq-item" data-cat="booking" data-reveal data-d="6">
+  <div class="faq-q"><span>هل يمكن حجز خدمات منفردة دون إقامة؟</span><div class="faq-ic"><i class="fas fa-plus"></i></div></div>
+  <div class="faq-a"><div class="faq-a-in">بالتأكيد! جميع خدماتنا متاحة بشكل منفصل. تواصل معنا وسنرتب الموعد المناسب.</div></div>
+</div></div>
+  <div class="card no-ans-card" data-reveal>
+    <div class="icon-box" style="margin:0 auto 1.1rem"><i class="fas fa-headset" style="color:var(--gold)"></i></div>
+    <h3 style="font-weight:700;margin-bottom:.45rem;text-align:center">لم تجد إجابتك؟</h3>
+    <p style="color:var(--txt-m);font-size:.86rem;margin-bottom:1.4rem;text-align:center">فريقنا جاهز للإجابة فوراً</p>
+    <div style="display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap">
+      <a href="https://wa.me/85291234567" class="btn btn-gold"><i class="fab fa-whatsapp"></i>واتساب</a>
+      <a href="contact.html" class="btn btn-outline"><i class="fas fa-envelope"></i>تواصل</a>
+    </div>
+  </div>
+</div>
+
+<div class="cta-banner" data-reveal style="margin:0 5% 4rem">
+  <h2>هل أنت جاهز لمنح حيوانك تجربة لا تُنسى؟</h2>
+  <p>احجز الآن واستمتع بخصم 20% على أول إقامة + توصيل مجاني من منزلك</p>
+  <div class="cta-acts">
+    <a href="booking.html" class="btn btn-gold"><i class="fas fa-calendar-check"></i>احجز الآن</a>
+    <a href="contact.html" class="btn btn-outline"><i class="fas fa-phone"></i>تحدث معنا</a>
+  </div>
+</div>
+<footer class="footer">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo-row">
+        <div class="foot-paw">🐾</div>
+        <div><div class="foot-site-name">Loving Homes</div><div class="foot-sub">منتجع الحيوانات الأليفة</div></div>
+      </div>
+      <p class="foot-desc">منتجع وفندق الحيوانات الأليفة الأول. رعاية متخصصة 24/7 بأعلى معايير الفخامة والأمان.</p>
+      <div class="social-row">
+        <a href="#" class="soc-btn" aria-label="انستقرام"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc-btn" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="soc-btn" aria-label="سناب"><i class="fab fa-snapchat"></i></a>
+        <a href="https://wa.me/85291234567" class="soc-btn" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-col"><h4>روابط سريعة</h4>
+      <ul class="foot-links">
+        <li><a href="index.html"><i class="fas fa-chevron-left"></i>الرئيسية</a></li>
+        <li><a href="about.html"><i class="fas fa-chevron-left"></i>من نحن</a></li>
+        <li><a href="services.html"><i class="fas fa-chevron-left"></i>الخدمات</a></li>
+        <li><a href="packages.html"><i class="fas fa-chevron-left"></i>الحزم</a></li>
+        <li><a href="faq.html"><i class="fas fa-chevron-left"></i>الأسئلة الشائعة</a></li>
+      </ul></div>
+    </div>
+    <div>
+      <div class="foot-col"><h4>خدماتنا</h4>
+      <ul class="foot-links">
+        <li><a href="grooming.html"><i class="fas fa-chevron-left"></i>الحلاقة والمنتجع</a></li>
+        <li><a href="veterinary.html"><i class="fas fa-chevron-left"></i>البيطرة 24/7</a></li>
+        <li><a href="training.html"><i class="fas fa-chevron-left"></i>التدريب</a></li>
+        <li><a href="facilities.html"><i class="fas fa-chevron-left"></i>المرافق</a></li>
+        <li><a href="gallery.html"><i class="fas fa-chevron-left"></i>المعرض</a></li>
+      </ul></div>
+    </div>
+    <div>
+      <div class="foot-col"><h4>تواصل معنا</h4>
+      <ul class="foot-contact">
+        <li><i class="fas fa-phone"></i><a href="tel:+85221234567">+852 2123 4567</a></li>
+        <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/85291234567">واتساب مباشر</a></li>
+        <li><i class="fas fa-envelope"></i><a href="mailto:info@lovinghomes.hk">info@lovinghomes.hk</a></li>
+        <li><i class="fas fa-map-marker-alt"></i>Causeway Bay، هونج كونج</li>
+        <li><i class="fas fa-clock"></i>مفتوح 24/7 طوال الأسبوع</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Loving Homes — جميع الحقوق محفوظة</span>
+    <span>صُنع بـ ❤️ | <a href="faq.html">FAQ</a> | <a href="contact.html">تواصل</a> | <a href="booking.html">احجز</a></span>
+  </div>
+</footer>
+
+<a href="https://wa.me/85291234567" class="wa-float" target="_blank" rel="noopener" aria-label="واتساب">
+  <div class="wa-ring"></div>
+  <i class="fab fa-whatsapp"></i>
+</a>
+<div class="visitor-badge">
+  <span class="vis-dot"></span>
+  <span id="visNum">12</span>
+  <span>زائر الآن</span>
+</div>
+<button class="top-btn" id="topBtn" aria-label="للأعلى"><i class="fas fa-arrow-up"></i></button>
+
+<script src="navbar.js" defer></script>
+<script src="app.js" defer></script>
+<script src="lang.js" defer></script>
+<script src="faq.js" defer></script>
+</body></html>

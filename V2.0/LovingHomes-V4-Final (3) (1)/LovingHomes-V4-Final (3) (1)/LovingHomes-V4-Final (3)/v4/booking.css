@@ -1,0 +1,17 @@
+/* BOOKING.CSS */
+.booking-grid{display:grid;grid-template-columns:1.75fr 1fr;gap:2.8rem;align-items:start}
+.booking-steps{display:flex;gap:0;margin-bottom:2.2rem}
+.bstep{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.bstep::after{content:'';position:absolute;top:18px;left:calc(50% + 18px);right:calc(-50% + 18px);height:2px;background:var(--bdr);transition:background .3s}
+.bstep:last-child::after{display:none}
+.bstep.done::after{background:var(--gold)}
+.bstep-circle{width:36px;height:36px;border-radius:50%;background:var(--bg3);border:2px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--txt-d);transition:var(--t);margin-bottom:.4rem;z-index:1}
+.bstep.active .bstep-circle{background:var(--g-gold);color:var(--bg0);border-color:transparent;box-shadow:0 4px 16px rgba(200,162,123,.38)}
+.bstep.done .bstep-circle{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.4);color:#22c55e}
+.bstep-lbl{font-size:.7rem;color:var(--txt-d);text-align:center}
+.bstep.active .bstep-lbl{color:var(--gold);font-weight:600}
+.benefit-card{padding:2rem;margin-bottom:1.4rem}
+.benefit-row{display:flex;align-items:center;gap:.7rem;margin-bottom:.82rem;font-size:.83rem;color:var(--txt-m)}
+.benefit-row i{color:var(--neon);flex-shrink:0}
+.offer-badge{background:rgba(212,175,55,.08);border:1px solid rgba(212,175,55,.24);border-radius:var(--r-lg);padding:1.85rem;margin-top:1.4rem}
+@media(max-width:768px){.booking-grid{grid-template-columns:1fr}.booking-steps{flex-wrap:wrap;gap:.8rem}.bstep::after{display:none}}

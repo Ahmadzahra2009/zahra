@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الإعدادات — Loving Homes</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body data-theme="dark">
+
+  <div id="nav-progress"></div>
+  <div class="nav-ov" id="navOv"></div>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="index.html" class="logo">
+          <div class="logo-icon"><i class="fas fa-paw"></i></div>
+          <div class="logo-text">Loving<span>Homes</span></div>
+        </a>
+      </div>
+
+      <button class="menu-btn" id="menuBtn">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html"><i class="fas fa-home nav-ic"></i>الرئيسية</a></li>
+        <li class="has-dd">
+          <a href="services.html"><i class="fas fa-concierge-bell nav-ic"></i>خدماتنا <i class="fas fa-chevron-down arrow"></i></a>
+          <ul class="dropdown">
+            <li><a href="grooming.html">العناية والجمال</a></li>
+            <li><a href="training.html">التدريب والتأهيل</a></li>
+            <li><a href="veterinary.html">الرعاية البيطرية</a></li>
+            <li><a href="facilities.html">مرافقنا الفاخرة</a></li>
+          </ul>
+        </li>
+        <li><a href="packages.html"><i class="fas fa-box nav-ic"></i>الباقات</a></li>
+        <li><a href="gallery.html"><i class="fas fa-images nav-ic"></i>المعرض</a></li>
+        <li><a href="about.html"><i class="fas fa-info-circle nav-ic"></i>عن الموقع</a></li>
+        <li><a href="faq.html"><i class="fas fa-question-circle nav-ic"></i>FAQ</a></li>
+        <li><a href="contact.html"><i class="fas fa-envelope nav-ic"></i>تواصل</a></li>
+        <li><a href="settings.html" class="active"><i class="fas fa-cog nav-ic"></i>الإعدادات</a></li>
+        <li class="mob-cta"><a href="booking.html" class="nav-book-btn"><i class="fas fa-calendar-check"></i>احجز الآن</a></li>
+      </ul>
+
+      <div class="nav-cta"><a href="booking.html" class="nav-book-btn"><i class="fas fa-calendar-check"></i>احجز الآن</a></div>
+    </div>
+  </nav>
+
+  <!-- Settings Hero -->
+  <header class="settings-hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <h1>إعدادات الموقع</h1>
+      <p>خصص تجربة التصفح الخاصة بك لتناسب ذوقك واحتياجاتك</p>
+    </div>
+  </header>
+
+  <!-- Settings Content -->
+  <main class="settings-main container">
+    <div class="settings-grid">
+      
+      <!-- Colors Section -->
+      <section class="settings-card">
+        <div class="card-head">
+          <i class="fas fa-palette"></i>
+          <h2>ألوان الموقع</h2>
+        </div>
+        <p class="card-desc">اختر لون التمييز الذي تفضله لكافة عناصر الموقع.</p>
+        <div class="color-grid">
+          <div class="color-opt" data-color="gold">
+            <div class="swatch" style="background:linear-gradient(135deg,#c8a27b,#d4af37)"></div>
+            <span>ذهبي ملكي</span>
+          </div>
+          <div class="color-opt" data-color="blue">
+            <div class="swatch" style="background:linear-gradient(135deg,#5b8dee,#3b7dd8)"></div>
+            <span>أزرق سماوي</span>
+          </div>
+          <div class="color-opt" data-color="green">
+            <div class="swatch" style="background:linear-gradient(135deg,#4caf9e,#2e9e8b)"></div>
+            <span>أخضر طبيعي</span>
+          </div>
+          <div class="color-opt" data-color="purple">
+            <div class="swatch" style="background:linear-gradient(135deg,#9c6fde,#7a4ec4)"></div>
+            <span>بنفسجي فاخر</span>
+          </div>
+          <div class="color-opt" data-color="rose">
+            <div class="swatch" style="background:linear-gradient(135deg,#e07b8e,#c45a6e)"></div>
+            <span>وردي ناعم</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Font Size Section -->
+      <section class="settings-card">
+        <div class="card-head">
+          <i class="fas fa-text-height"></i>
+          <h2>حجم الخط</h2>
+        </div>
+        <p class="card-desc">تحكم في حجم النصوص لتسهيل القراءة.</p>
+        <div class="font-size-controls">
+          <button class="font-btn" data-size="small">
+            <span class="a-icon" style="font-size: 0.8rem;">A</span>
+            <span>صغير</span>
+          </button>
+          <button class="font-btn" data-size="medium">
+            <span class="a-icon" style="font-size: 1rem;">A</span>
+            <span>متوسط</span>
+          </button>
+          <button class="font-btn" data-size="large">
+            <span class="a-icon" style="font-size: 1.2rem;">A</span>
+            <span>كبير</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Font Family Section -->
+      <section class="settings-card">
+        <div class="card-head">
+          <i class="fas fa-font"></i>
+          <h2>نوع الخط</h2>
+        </div>
+        <p class="card-desc">اختر نوع الخط الذي تجده مريحاً للعين.</p>
+        <div class="font-family-list">
+          <button class="family-btn" data-family="Cairo" style="font-family: 'Cairo', sans-serif;">
+            <div class="family-info">
+              <span class="name">خط كايرو (Cairo)</span>
+              <span class="preview">هذا نص تجريبي لمعاينة الخط</span>
+            </div>
+            <i class="fas fa-check"></i>
+          </button>
+          <button class="family-btn" data-family="Almarai" style="font-family: 'Almarai', sans-serif;">
+            <div class="family-info">
+              <span class="name">خط المراعي (Almarai)</span>
+              <span class="preview">هذا نص تجريبي لمعاينة الخط</span>
+            </div>
+            <i class="fas fa-check"></i>
+          </button>
+          <button class="family-btn" data-family="Tajawal" style="font-family: 'Tajawal', sans-serif;">
+            <div class="family-info">
+              <span class="name">خط تجول (Tajawal)</span>
+              <span class="preview">هذا نص تجريبي لمعاينة الخط</span>
+            </div>
+            <i class="fas fa-check"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- Theme & Accessibility -->
+      <section class="settings-card">
+        <div class="card-head">
+          <i class="fas fa-universal-access"></i>
+          <h2>المظهر والوصول</h2>
+        </div>
+        <div class="accessibility-options">
+          <div class="option-item">
+            <div class="opt-text">
+              <span class="opt-title">الوضع الليلي</span>
+              <span class="opt-desc">تبديل بين المظهر الداكن والفاتح</span>
+            </div>
+            <div class="theme-switch">
+              <button class="theme-btn" data-theme="dark"><i class="fas fa-moon"></i></button>
+              <button class="theme-btn" data-theme="light"><i class="fas fa-sun"></i></button>
+            </div>
+          </div>
+
+          <label class="option-item" for="animToggle">
+            <div class="opt-text">
+              <span class="opt-title">تفعيل الحركات</span>
+              <span class="opt-desc">تأثيرات الظهور والانتقالات السلسة</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="animToggle" checked>
+              <span class="slider"></span>
+            </div>
+          </label>
+
+          <label class="option-item" for="contrastToggle">
+            <div class="opt-text">
+              <span class="opt-title">تباين عالٍ</span>
+              <span class="opt-desc">زيادة وضوح الألوان للنصوص</span>
+            </div>
+            <div class="switch">
+              <input type="checkbox" id="contrastToggle">
+              <span class="slider"></span>
+            </div>
+          </label>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="settings-footer">
+      <button class="reset-full-btn" id="settReset">
+        <i class="fas fa-undo"></i> استعادة كافة الإعدادات الافتراضية
+      </button>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <p>&copy; 2026 Loving Homes. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="navbar.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving Homes | منتجع الحيوانات الأليفة الأول</title>
+  <meta name="description" content="Loving Homes — منتجع الحيوانات الأليفة الأول في المنطقة">
+  <meta property="og:title" content="Loving Homes | منتجع الحيوانات الأليفة الأول">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+<div id="nav-progress"></div>
+
+<!-- Lightbox (gallery) -->
+<div id="lightbox" style="position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s" class="">
+  <button class="lb-close" style="position:absolute;top:1rem;right:1rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:40px;height:40px;border-radius:10px;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="fas fa-times"></i></button>
+  <button id="lbPrev" style="position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="fas fa-chevron-right"></i></button>
+  <button id="lbNext" style="position:absolute;left:1.5rem;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center"><i class="fas fa-chevron-left"></i></button>
+  <img id="lbImg" src="" alt="" style="max-width:90vw;max-height:85vh;border-radius:14px;object-fit:contain;transition:opacity .25s">
+  <p id="lbCap" style="position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:.84rem"></p>
+</div>
+
+<!-- Settings Panel -->
+<div class="settings-panel" id="settPanel">
+  <button class="settings-close" id="settClose" title="إغلاق"><i class="fas fa-times"></i></button>
+  <div class="settings-title"><i class="fas fa-sliders-h"></i> إعدادات العرض</div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-text-height"></i> حجم الخط</span>
+    <div class="font-btns">
+      <button class="font-btn" data-size="small"><span>A</span><small>صغير</small></button>
+      <button class="font-btn active" data-size="medium"><span>A</span><small>متوسط</small></button>
+      <button class="font-btn" data-size="large"><span>A</span><small>كبير</small></button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-palette"></i> لون التمييز</span>
+    <div class="color-grid">
+      <div class="color-swatch active" data-color="gold" style="background:linear-gradient(135deg,#c8a27b,#d4af37)" title="ذهبي"></div>
+      <div class="color-swatch" data-color="blue" style="background:linear-gradient(135deg,#5b8dee,#3b7dd8)" title="أزرق"></div>
+      <div class="color-swatch" data-color="green" style="background:linear-gradient(135deg,#4caf9e,#2e9e8b)" title="أخضر"></div>
+      <div class="color-swatch" data-color="purple" style="background:linear-gradient(135deg,#9c6fde,#7a4ec4)" title="بنفسجي"></div>
+      <div class="color-swatch" data-color="rose" style="background:linear-gradient(135deg,#e07b8e,#c45a6e)" title="وردي"></div>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-adjust"></i> المظهر والوضع</span>
+    <div class="theme-btns">
+      <button class="theme-btn active" data-theme="dark"><i class="fas fa-moon"></i> داكن</button>
+      <button class="theme-btn" data-theme="light"><i class="fas fa-sun"></i> فاتح</button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-font"></i> نوع الخط</span>
+    <div class="theme-btns" style="flex-wrap:wrap;gap:.4rem">
+      <button class="family-btn active" data-family="Cairo">Cairo</button>
+      <button class="family-btn" data-family="Almarai">Almarai</button>
+      <button class="family-btn" data-family="Tajawal">Tajawal</button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-magic"></i> خيارات إضافية</span>
+    
+    <label class="switch-item" for="animToggle">
+      <div class="switch-text">
+        <span class="switch-title">تفعيل الحركات</span>
+        <span class="switch-desc">تأثيرات الظهور والانتقالات</span>
+      </div>
+      <div class="switch">
+        <input type="checkbox" id="animToggle" checked>
+        <span class="slider"></span>
+      </div>
+    </label>
+
+    <label class="switch-item" for="contrastToggle">
+      <div class="switch-text">
+        <span class="switch-title">تباين عالٍ</span>
+        <span class="switch-desc">وضوح أفضل للنصوص</span>
+      </div>
+      <div class="switch">
+        <input type="checkbox" id="contrastToggle">
+        <span class="slider"></span>
+      </div>
+    </label>
+  </div>
+  
+  <button class="reset-btn" id="settReset"><i class="fas fa-undo"></i> استعادة الإعدادات الافتراضية</button>
+</div>
+
+<div class="nav-ov" id="navOv"></div>
+<nav class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🐾</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-en">Loving Homes</span>
+        <span class="nav-logo-ar">لافينغ هومز</span>
+      </div>
+    </a>
+
+    <div class="nav-search-wrap">
+      <input type="text" id="navSearch" class="nav-search-input" placeholder="ابحث في الموقع..." autocomplete="off">
+      <button class="nav-search-btn"><i class="fas fa-search"></i></button>
+      <div class="nav-search-results" id="navSearchResults"></div>
+    </div>
+
+    <button class="menu-btn" id="menuBtn" aria-label="القائمة">
+      <div class="hbg"><span></span><span></span><span></span></div>
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html"><i class="fas fa-home nav-ic"></i>الرئيسية</a></li>
+      <li><a href="about.html"><i class="fas fa-paw nav-ic"></i>من نحن</a></li>
+      <li><a href="services.html"><i class="fas fa-concierge-bell nav-ic"></i>الخدمات</a></li>
+      <li class="has-dd">
+        <a href="packages.html"><i class="fas fa-crown nav-ic"></i>الحزم<i class="fas fa-chevron-down ddarrow"></i></a>
+        <ul class="dd-menu">
+          <li><a href="packages.html#premium"><span class="dd-ic"><i class="fas fa-star"></i></span>الباقة المميزة</a></li>
+          <li><a href="packages.html#classic"><span class="dd-ic"><i class="fas fa-gem"></i></span>الكلاسيكية</a></li>
+          <li><a href="packages.html#daycare"><span class="dd-ic"><i class="fas fa-sun"></i></span>باقة اليوم</a></li>
+          <li><a href="packages.html#custom"><span class="dd-ic"><i class="fas fa-sliders-h"></i></span>مخصصة</a></li>
+        </ul>
+      </li>
+      <li><a href="facilities.html"><i class="fas fa-building nav-ic"></i>المرافق</a></li>
+      <li class="has-dd">
+        <a href="grooming.html"><i class="fas fa-cut nav-ic"></i>العناية<i class="fas fa-chevron-down ddarrow"></i></a>
+        <ul class="dd-menu">
+          <li><a href="grooming.html"><span class="dd-ic"><i class="fas fa-shower"></i></span>الحلاقة والمنتجع</a></li>
+          <li><a href="veterinary.html"><span class="dd-ic"><i class="fas fa-stethoscope"></i></span>الخدمات البيطرية</a></li>
+          <li><a href="training.html"><span class="dd-ic"><i class="fas fa-dumbbell"></i></span>التدريب</a></li>
+        </ul>
+      </li>
+      <li><a href="testimonials.html"><i class="fas fa-comments nav-ic"></i>التقييمات</a></li>
+      <li><a href="gallery.html"><i class="fas fa-images nav-ic"></i>المعرض</a></li>
+      <li><a href="videos.html"><i class="fas fa-video nav-ic"></i>الفيديوهات</a></li>
+      <li><a href="map.html"><i class="fas fa-map-marker-alt nav-ic"></i>الموقع</a></li>
+      <li><a href="faq.html"><i class="fas fa-question-circle nav-ic"></i>FAQ</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope nav-ic"></i>تواصل</a></li>
+      <li class="mob-cta"><a href="booking.html" class="nav-book-btn"><i class="fas fa-calendar-check"></i>احجز الآن</a></li>
+    </ul>
+
+    <button class="nav-settings-btn" id="settBtn" title="الإعدادات"><i class="fas fa-cog"></i></button>
+    <div class="nav-cta"><a href="booking.html" class="nav-book-btn"><i class="fas fa-calendar-check"></i>احجز الآن</a></div>
+  </div>
+</nav>
+
+<section style="min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:calc(var(--navbar-h)+3rem) 5% 5rem;margin-top:calc(var(--navbar-h)*-1)">
+  <div style="position:absolute;inset:0;z-index:0">
+    <div class="hs active" style="background-image:url('https://images.unsplash.com/photo-1601758228041-f3b4d9c3eef2?w=1800&auto=format')"></div>
+    <div class="hs" style="background-image:url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1800&auto=format')"></div>
+    <div class="hs" style="background-image:url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=1800&auto=format')"></div>
+    <div class="hs" style="background-image:url('https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=1800&auto=format')"></div>
+  </div>
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(to left,transparent 20%,rgba(8,12,20,.78) 100%),linear-gradient(to top,rgba(8,12,20,.95) 0%,transparent 42%)"></div>
+
+  <div class="hero-inner">
+    <div class="hero-tag"><i class="fas fa-map-marker-alt" style="font-size:.68rem"></i>هونج كونج، الصين</div>
+    <h1 class="hero-h1">
+      <span class="h1-main">Loving Homes</span>
+      <span class="h1-sub">حيث الرعاية تلتقي بالرفاهية</span>
+    </h1>
+    <p class="hero-p">منتجع وفندق الحيوانات الأليفة الأول في هونج كونج. رعاية متخصصة 24/7 في بيئة آمنة وفاخرة مع فريق خبراء دولي.</p>
+    <div class="hero-acts">
+      <a href="booking.html" class="btn btn-gold"><i class="fas fa-calendar-check"></i>احجز الآن</a>
+      <a href="packages.html" class="btn btn-outline"><i class="fas fa-crown"></i>الحزم والأسعار</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs-item"><div class="n" data-count="500" data-suffix="+">0</div><div class="l">حيوان سعيد</div></div>
+      <div class="hs-sep"></div>
+      <div class="hs-item"><div class="n">24/7</div><div class="l">رعاية مستمرة</div></div>
+      <div class="hs-sep"></div>
+      <div class="hs-item"><div class="n">4.9 ⭐</div><div class="l">تقييم جوجل</div></div>
+    </div>
+  </div>
+
+  <div style="position:absolute;left:2rem;top:50%;transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:.55rem">
+    <div class="hd active"></div><div class="hd"></div><div class="hd"></div><div class="hd"></div>
+  </div>
+
+  <div class="scroll-hint"><i class="fas fa-chevron-down" style="color:var(--gold)"></i><span>اكتشف</span></div>
+</section>
+
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-blk" data-reveal data-d="1"><div class="stat-n"><span data-count="500">0</span>+</div><div class="stat-l">حيوان سعيد</div></div>
+    <div class="stat-blk" data-reveal data-d="2"><div class="stat-n">24/7</div><div class="stat-l">رعاية مستمرة</div></div>
+    <div class="stat-blk" data-reveal data-d="3"><div class="stat-n"><span data-count="15">0</span>+</div><div class="stat-l">خبير متخصص</div></div>
+    <div class="stat-blk" data-reveal data-d="4"><div class="stat-n"><span data-count="1200">0</span>+</div><div class="stat-l">ليلة مريحة</div></div>
+  </div>
+</div>
+
+
+<div class="badge-row">
+  <div class="badge-pill" data-reveal data-d="1"><i class="fas fa-shield-alt"></i>مرخص رسمياً</div>
+  <div class="badge-pill" data-reveal data-d="2"><i class="fas fa-star"></i>تقييم 4.9 ⭐</div>
+  <div class="badge-pill" data-reveal data-d="3"><i class="fas fa-clock"></i>رعاية 24/7</div>
+  <div class="badge-pill" data-reveal data-d="4"><i class="fas fa-trophy"></i>أفضل منتجع 2024</div>
+  <div class="badge-pill" data-reveal data-d="5"><i class="fas fa-heart"></i>+500 عائلة سعيدة</div>
+  <div class="badge-pill" data-reveal data-d="6"><i class="fas fa-ambulance"></i>طوارئ 24/7</div>
+</div>
+
+<!-- Services -->
+<div class="section">
+  <div class="sec-head" data-reveal>
+    <span class="sec-label"><i class="fas fa-star"></i>خدماتنا</span>
+    <h2 class="sec-title">كل ما يحتاجه حيوانك</h2>
+    <div class="gold-line"></div>
+    <p class="sec-desc">طيف متكامل من الخدمات الفاخرة في مكان واحد مع أعلى معايير الجودة والأمان</p>
+  </div>
+  <div class="grid-3">
+    <div class="card" style="padding:2.4rem" data-reveal data-d="1"><div class="icon-box"><i class="fas fa-cut" style="color:var(--gold)"></i></div><h3 style="font-weight:700;margin-bottom:.45rem">الحلاقة والمنتجع</h3><p style="color:var(--txt-m);font-size:.86rem;line-height:1.82">حلاقة احترافية بأفضل المنتجات الطبيعية مع مساج وعناية شاملة.</p><a href="grooming.html" style="display:inline-flex;align-items:center;gap:.38rem;margin-top:1.1rem;color:var(--gold);font-size:.82rem;font-weight:600;transition:var(--t)">التفاصيل <i class="fas fa-arrow-left"></i></a></div>
+    <div class="card" style="padding:2.4rem" data-reveal data-d="2"><div class="icon-box"><i class="fas fa-stethoscope" style="color:var(--gold)"></i></div><h3 style="font-weight:700;margin-bottom:.45rem">رعاية بيطرية 24/7</h3><p style="color:var(--txt-m);font-size:.86rem;line-height:1.82">فريق بيطري متخصص على مدار الساعة مع عيادة مجهزة بأحدث الأجهزة.</p><a href="veterinary.html" style="display:inline-flex;align-items:center;gap:.38rem;margin-top:1.1rem;color:var(--gold);font-size:.82rem;font-weight:600;transition:var(--t)">التفاصيل <i class="fas fa-arrow-left"></i></a></div>
+    <div class="card" style="padding:2.4rem" data-reveal data-d="3"><div class="icon-box"><i class="fas fa-dumbbell" style="color:var(--gold)"></i></div><h3 style="font-weight:700;margin-bottom:.45rem">التدريب والأنشطة</h3><p style="color:var(--txt-m);font-size:.86rem;line-height:1.82">برامج تدريب متخصصة مع مدربين معتمدين دولياً لتنمية مهارات حيوانك.</p><a href="training.html" style="display:inline-flex;align-items:center;gap:.38rem;margin-top:1.1rem;color:var(--gold);font-size:.82rem;font-weight:600;transition:var(--t)">التفاصيل <i class="fas fa-arrow-left"></i></a></div>
+    <div class="card" style="padding:2.4rem" data-reveal data-d="4"><div class="icon-box"><i class="fas fa-shuttle-van" style="color:var(--gold)"></i></div><h3 style="font-weight:700;margin-bottom:.45rem">توصيل مجاني</h3><p style="color:var(--txt-m);font-size:.86rem;line-height:1.82">سيارات فاخرة مكيفة مع GPS وأقفاص أمان معتمدة على مدار الساعة.</p><a href="services.html" style="display:inline-flex;align-items:center;gap:.38rem;margin-top:1.1rem;color:var(--gold);font-size:.82rem;font-weight:600;transition:var(--t)">التفاصيل <i class="fas fa-arrow-left"></i></a></div>
+    <div class="card" style="padding:2.4rem" data-reveal data-d="5"><div class="icon-box"><i class="fas fa-camera" style="color:var(--gold)"></i></div><h3 style="font-weight:700;margin-bottom:.45rem">مراقبة مباشرة HD</h3><p style="color:var(--txt-m);font-size:.86rem;line-height:1.82">كاميرات عالية الدقة في جميع المرافق — تابع حيوانك لحظة بلحظة عبر هاتفك.</p><a href="services.html" style="display:inline-flex;align-items:center;gap:.38rem;margin-top:1.1rem;color:var(--gold);font-size:.82rem;font-weight:600;transition:var(--t)">التفاصيل <i class="fas fa-arrow-left"></i></a></div>
+    <div class="card" style="padding:2.4rem" data-reveal data-d="6"><div class="icon-box"><i class="fas fa-utensils" style="color:var(--gold)"></i></div><h3 style="font-weight:700;margin-bottom:.45rem">تغذية صحية فاخرة</h3><p style="color:var(--txt-m);font-size:.86rem;line-height:1.82">وجبات مخصصة من مكونات طبيعية طازجة حسب احتياجات كل حيوان.</p><a href="services.html" style="display:inline-flex;align-items:center;gap:.38rem;margin-top:1.1rem;color:var(--gold);font-size:.82rem;font-weight:600;transition:var(--t)">التفاصيل <i class="fas fa-arrow-left"></i></a></div>
+  </div>
+</div>
+
+    <div class="vid-info">
+      <span class="sec-label"><i class="fas fa-play-circle"></i>جولة المنتجع</span>
+      <h2 class="sec-title" style="font-size:clamp(1.6rem,3vw,2.3rem);text-align:right;margin-bottom:.7rem">شاهد كيف نعتني بأحبائك</h2>
+      <p style="color:var(--txt-m);font-size:.88rem;line-height:1.85;margin-bottom:1.7rem">جولة حصرية في مرافق Loving Homes — الغرف الفاخرة، صالة الحلاقة، المراعي الخارجية وأكثر...</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <a href="facilities.html" class="btn btn-outline"><i class="fas fa-walking"></i>جولة افتراضية</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Packages -->
+<div style="background:rgba(12,18,32,.55);border-top:1px solid var(--bdr-lt);border-bottom:1px solid var(--bdr-lt);padding:5.5rem 5%">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="sec-head" data-reveal>
+      <span class="sec-label"><i class="fas fa-crown"></i>الحزم</span>
+      <h2 class="sec-title">اختر الباقة المثالية</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="grid-3">
+      <div class="card pkg-card" data-reveal data-d="1">
+        <div class="pkg-badge pkg-b-muted">باقة اليوم</div>
+        <div class="pkg-name">باقة اليوم</div><div class="pkg-sub">رعاية من 8ص إلى 8م</div>
+        <div class="pkg-amt">$39</div><div class="pkg-period">/ يوم</div>
+        <div style="flex:1"><div class="pkg-feat"><i class="fas fa-check"></i>إقامة نهارية</div><div class="pkg-feat"><i class="fas fa-check"></i>وجبتان صحيتان</div><div class="pkg-feat"><i class="fas fa-check"></i>وقت لعب مشرف</div><div class="pkg-feat"><i class="fas fa-check"></i>تقرير يومي</div></div>
+        <a href="booking.html" class="btn btn-outline" style="width:100%;justify-content:center;margin-top:1.4rem">احجز الآن</a>
+      </div>
+      <div class="card pkg-card featured" data-reveal data-d="2">
+        <div class="pkg-badge pkg-b-gold">⭐ الأكثر طلباً</div>
+        <div class="pkg-name">الباقة المميزة</div><div class="pkg-sub">إقامة ليلية فاخرة متكاملة</div>
+        <div class="pkg-amt">$95</div><div class="pkg-period">/ ليلة</div>
+        <div style="flex:1"><div class="pkg-feat"><i class="fas fa-check"></i>جناح فاخر + كاميرا حية</div><div class="pkg-feat"><i class="fas fa-check"></i>حلاقة + مساج يومي</div><div class="pkg-feat"><i class="fas fa-check"></i>فحص بيطري يومي</div><div class="pkg-feat"><i class="fas fa-check"></i>توصيل مجاني</div><div class="pkg-feat"><i class="fas fa-check"></i>صور + تقرير يومي</div></div>
+        <a href="booking.html" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:1.4rem">احجز الآن</a>
+      </div>
+      <div class="card pkg-card" data-reveal data-d="3">
+        <div class="pkg-badge pkg-b-neon">مخصصة</div>
+        <div class="pkg-name">باقة مخصصة</div><div class="pkg-sub">صمّم باقتك بنفسك</div>
+        <div class="pkg-amt" style="font-size:1.55rem">حسب الطلب</div><div class="pkg-period">اختر ما يناسبك</div>
+        <div style="flex:1"><div class="pkg-feat"><i class="fas fa-check"></i>اختر الخدمات</div><div class="pkg-feat"><i class="fas fa-check"></i>مدة مرنة</div><div class="pkg-feat"><i class="fas fa-check"></i>خصومات خاصة</div></div>
+        <a href="packages.html#custom" class="btn btn-neon" style="width:100%;justify-content:center;margin-top:1.4rem">اطلب الآن</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2.2rem" data-reveal><a href="packages.html" class="btn btn-ghost"><i class="fas fa-th-large"></i>عرض كل الحزم</a></div>
+  </div>
+</div>
+
+<!-- Gallery -->
+<div class="section">
+  <div class="sec-head" data-reveal>
+    <span class="sec-label"><i class="fas fa-images"></i>المعرض</span>
+    <h2 class="sec-title">لحظات من المنتجع</h2>
+    <div class="gold-line"></div>
+  </div>
+  <div class="gallery-mosaic" data-reveal>
+    <div class="gi"><img src="https://i.ebayimg.com/images/g/7nAAAeSwbQNnu3fI/s-l500.jpg" loading="lazy" alt="الأجنحة الملكية"><div class="gi-ov"><span class="gi-lbl">الأجنحة الملكية</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&auto=format" loading="lazy" alt="وقت اللعب"><div class="gi-ov"><span class="gi-lbl">وقت اللعب</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?w=600&auto=format" loading="lazy" alt="صالة الحلاقة"><div class="gi-ov"><span class="gi-lbl">صالة الحلاقة</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1477884213360-7e9d7dcc1e48?w=600&auto=format" loading="lazy" alt="النزهة"><div class="gi-ov"><span class="gi-lbl">نزهة طبيعية</span></div></div>
+    <div class="gi"><img src="https://i.pinimg.com/originals/06/ff/83/06ff83792deacea67844b492fc2d3e77.jpg" loading="lazy" alt="كلاب"><div class="gi-ov"><span class="gi-lbl">المرافق الخارجية</span></div></div>
+    <div class="gi"><img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600&auto=format" loading="lazy" alt="التدريب"><div class="gi-ov"><span class="gi-lbl">جلسة التدريب</span></div></div>
+  </div>
+  <div style="text-align:center;margin-top:2.2rem" data-reveal><a href="gallery.html" class="btn btn-ghost"><i class="fas fa-images"></i>عرض كامل المعرض</a></div>
+</div>
+
+<!-- Testimonials -->
+<div style="background:rgba(12,18,32,.5);border-top:1px solid var(--bdr-lt);padding:5.5rem 5%">
+  <div style="max-width:1280px;margin:0 auto">
+    <div class="sec-head" data-reveal><span class="sec-label"><i class="fas fa-comments"></i>التقييمات</span><h2 class="sec-title">ماذا يقولون عنا</h2><div class="gold-line"></div></div>
+    <div class="grid-3">
+      <div class="card rev-card" data-reveal data-d="1"><div class="rev-stars">★★★★★</div><p class="rev-text">منتجع رائع جداً، كلبي استمتع كثيراً. الفريق محترف والتعامل راقٍ جداً. أنصح الجميع!</p><div class="reviewer"><img class="rev-avatar" src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100" loading="lazy" alt=""><div><div class="rev-name">James Wilson</div><div class="rev-sub">صاحب Max 🐕</div></div></div></div>
+      <div class="card rev-card" data-reveal data-d="2"><div class="rev-stars">★★★★★</div><p class="rev-text">أفضل مكان لرعاية الحيوانات. الخدمات ممتازة والمرافق نظيفة جداً. Luna لا تريد المغادرة!</p><div class="reviewer"><img class="rev-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" loading="lazy" alt=""><div><div class="rev-name">Michael Chen</div><div class="rev-sub">صاحب Luna 🐩</div></div></div></div>
+      <div class="card rev-card" data-reveal data-d="3"><div class="rev-stars">★★★★★</div><p class="rev-text">المدربون متخصصون جداً. Rocky تطور كثيراً خلال شهر. ثقة مطلقة بهذا الفريق.</p><div class="reviewer"><img class="rev-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" loading="lazy" alt=""><div><div class="rev-name">David Park</div><div class="rev-sub">صاحب Rocky 🐾</div></div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem" data-reveal><a href="testimonials.html" class="btn btn-ghost"><i class="fas fa-star"></i>عرض كل التقييمات</a></div>
+  </div>
+</div>
+
+
+<div class="cta-banner" data-reveal style="">
+  <h2>هل أنت جاهز لمنح حيوانك تجربة لا تُنسى؟</h2>
+  <p>احجز الآن واستمتع بخصم 20% على أول إقامة + توصيل مجاني من منزلك</p>
+  <div class="cta-acts">
+    <a href="booking.html" class="btn btn-gold"><i class="fas fa-calendar-check"></i>احجز الآن</a>
+    <a href="contact.html" class="btn btn-outline"><i class="fas fa-phone"></i>تحدث معنا</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo-row">
+        <div class="foot-paw">🐾</div>
+        <div><div class="foot-site-name">Loving Homes</div><div class="foot-sub">منتجع الحيوانات الأليفة</div></div>
+      </div>
+      <p class="foot-desc">منتجع وفندق الحيوانات الأليفة الأول. رعاية متخصصة 24/7 بأعلى معايير الفخامة والأمان.</p>
+      <div class="social-row">
+        <a href="#" class="soc-btn" aria-label="انستقرام"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc-btn" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="soc-btn" aria-label="سناب"><i class="fab fa-snapchat"></i></a>
+        <a href="https://wa.me/85291234567" class="soc-btn" aria-label="واتساب"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-col"><h4>روابط سريعة</h4>
+      <ul class="foot-links">
+        <li><a href="index.html"><i class="fas fa-chevron-left"></i>الرئيسية</a></li>
+        <li><a href="about.html"><i class="fas fa-chevron-left"></i>من نحن</a></li>
+        <li><a href="services.html"><i class="fas fa-chevron-left"></i>الخدمات</a></li>
+        <li><a href="packages.html"><i class="fas fa-chevron-left"></i>الحزم</a></li>
+        <li><a href="faq.html"><i class="fas fa-chevron-left"></i>الأسئلة الشائعة</a></li>
+      </ul></div>
+    </div>
+    <div>
+      <div class="foot-col"><h4>خدماتنا</h4>
+      <ul class="foot-links">
+        <li><a href="grooming.html"><i class="fas fa-chevron-left"></i>الحلاقة والمنتجع</a></li>
+        <li><a href="veterinary.html"><i class="fas fa-chevron-left"></i>البيطرة 24/7</a></li>
+        <li><a href="training.html"><i class="fas fa-chevron-left"></i>التدريب</a></li>
+        <li><a href="facilities.html"><i class="fas fa-chevron-left"></i>المرافق</a></li>
+        <li><a href="gallery.html"><i class="fas fa-chevron-left"></i>المعرض</a></li>
+      </ul></div>
+    </div>
+    <div>
+      <div class="foot-col"><h4>تواصل معنا</h4>
+      <ul class="foot-contact">
+        <li><i class="fas fa-phone"></i><a href="tel:+85221234567">+852 2123 4567</a></li>
+        <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/85291234567">واتساب مباشر</a></li>
+        <li><i class="fas fa-envelope"></i><a href="mailto:info@lovinghomes.hk">info@lovinghomes.hk</a></li>
+        <li><i class="fas fa-map-marker-alt"></i>Causeway Bay، هونج كونج</li>
+        <li><i class="fas fa-clock"></i>مفتوح 24/7 طوال الأسبوع</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Loving Homes — جميع الحقوق محفوظة</span>
+    <span>صُنع بـ ❤️ | <a href="faq.html">FAQ</a> | <a href="contact.html">تواصل</a> | <a href="booking.html">احجز</a></span>
+  </div>
+</footer>
+
+<a href="https://wa.me/85291234567" class="wa-float" target="_blank" rel="noopener" aria-label="واتساب">
+  <div class="wa-ring"></div>
+  <i class="fab fa-whatsapp"></i>
+</a>
+<div class="visitor-badge">
+  <span class="vis-dot"></span>
+  <span id="visNum">12</span>
+  <span>زائر الآن</span>
+</div>
+<button class="top-btn" id="topBtn" aria-label="للأعلى"><i class="fas fa-arrow-up"></i></button>
+
+<script src="navbar.js" defer></script>
+<script src="app.js" defer></script>
+<script src="lang.js" defer></script>
+<script src="index.js" defer></script>
+</body></html>

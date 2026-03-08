@@ -1,0 +1,9 @@
+/* CONTACT.CSS */
+.contact-grid{display:grid;grid-template-columns:1fr 1.8fr;gap:2.8rem;align-items:start}
+.contact-info-card{padding:2.4rem;margin-bottom:1.4rem}
+.ci-row{display:flex;align-items:center;gap:.95rem;margin-bottom:1.05rem;font-size:.86rem;color:var(--txt-m)}
+.ci-row i{color:var(--gold);width:17px;flex-shrink:0}
+.ci-row a{color:var(--txt-m);transition:color .22s}.ci-row a:hover{color:var(--gold)}
+.emergency-contact{background:rgba(34,197,94,.06);border:1px solid rgba(34,197,94,.2);padding:1.8rem;border-radius:var(--r-lg);margin-top:1.4rem}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}.form-grid-2{grid-template-columns:1fr}}

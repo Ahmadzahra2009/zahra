@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving Homes | موقعنا على الخريطة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Almarai:wght@400;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="global.css">
+  <link rel="stylesheet" href="navbar.css">
+  <link rel="stylesheet" href="map.css">
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+<div id="nav-progress"></div>
+
+<!-- Settings Panel -->
+<div class="settings-panel" id="settPanel">
+  <button class="settings-close" id="settClose" title="إغلاق"><i class="fas fa-times"></i></button>
+  <div class="settings-title"><i class="fas fa-sliders-h"></i> إعدادات العرض</div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-text-height"></i> حجم الخط</span>
+    <div class="font-btns">
+      <button class="font-btn" data-size="small"><span>A</span><small>صغير</small></button>
+      <button class="font-btn active" data-size="medium"><span>A</span><small>متوسط</small></button>
+      <button class="font-btn" data-size="large"><span>A</span><small>كبير</small></button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-palette"></i> لون التمييز</span>
+    <div class="color-grid">
+      <div class="color-swatch active" data-color="gold" style="background:linear-gradient(135deg,#c8a27b,#d4af37)" title="ذهبي"></div>
+      <div class="color-swatch" data-color="blue" style="background:linear-gradient(135deg,#5b8dee,#3b7dd8)" title="أزرق"></div>
+      <div class="color-swatch" data-color="green" style="background:linear-gradient(135deg,#4caf9e,#2e9e8b)" title="أخضر"></div>
+      <div class="color-swatch" data-color="purple" style="background:linear-gradient(135deg,#9c6fde,#7a4ec4)" title="بنفسجي"></div>
+      <div class="color-swatch" data-color="rose" style="background:linear-gradient(135deg,#e07b8e,#c45a6e)" title="وردي"></div>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-adjust"></i> المظهر والوضع</span>
+    <div class="theme-btns">
+      <button class="theme-btn active" data-theme="dark"><i class="fas fa-moon"></i> داكن</button>
+      <button class="theme-btn" data-theme="light"><i class="fas fa-sun"></i> فاتح</button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-font"></i> نوع الخط</span>
+    <div class="theme-btns" style="flex-wrap:wrap;gap:.4rem">
+      <button class="family-btn active" data-family="Cairo">Cairo</button>
+      <button class="family-btn" data-family="Almarai">Almarai</button>
+      <button class="family-btn" data-family="Tajawal">Tajawal</button>
+    </div>
+  </div>
+
+  <div class="settings-group">
+    <span class="settings-lbl"><i class="fas fa-magic"></i> خيارات إضافية</span>
+    
+    <label class="switch-item" for="animToggle">
+      <div class="switch-text">
+        <span class="switch-title">تفعيل الحركات</span>
+        <span class="switch-desc">تأثيرات الظهور والانتقالات</span>
+      </div>
+      <div class="switch">
+        <input type="checkbox" id="animToggle" checked>
+        <span class="slider"></span>
+      </div>
+    </label>
+
+    <label class="switch-item" for="contrastToggle">
+      <div class="switch-text">
+        <span class="switch-title">تباين عالٍ</span>
+        <span class="switch-desc">وضوح أفضل للنصوص</span>
+      </div>
+      <div class="switch">
+        <input type="checkbox" id="contrastToggle">
+        <span class="slider"></span>
+      </div>
+    </label>
+  </div>
+  
+  <button class="reset-btn" id="settReset"><i class="fas fa-undo"></i> استعادة الإعدادات الافتراضية</button>
+</div>
+
+<div class="nav-ov" id="navOv"></div>
+<nav class="navbar" id="navbar">
+  <div class="nav-wrap">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-icon">🐾</div>
+      <div class="nav-logo-text">
+        <span class="nav-logo-en">Loving Homes</span>
+        <span class="nav-logo-ar">لافينغ هومز</span>
+      </div>
+    </a>
+    <div class="nav-search-wrap">
+      <input type="text" id="navSearch" class="nav-search-input" placeholder="ابحث في الموقع..." autocomplete="off">
+      <button class="nav-search-btn"><i class="fas fa-search"></i></button>
+      <div class="nav-search-results" id="navSearchResults"></div>
+    </div>
+    <button class="menu-btn" id="menuBtn"><div class="hbg"><span></span><span></span><span></span></div></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html"><i class="fas fa-home nav-ic"></i>الرئيسية</a></li>
+      <li><a href="about.html"><i class="fas fa-paw nav-ic"></i>من نحن</a></li>
+      <li><a href="services.html"><i class="fas fa-concierge-bell nav-ic"></i>الخدمات</a></li>
+      <li class="has-dd">
+        <a href="packages.html"><i class="fas fa-crown nav-ic"></i>الحزم<i class="fas fa-chevron-down ddarrow"></i></a>
+        <ul class="dd-menu">
+          <li><a href="packages.html#premium"><span class="dd-ic"><i class="fas fa-star"></i></span>المميزة</a></li>
+          <li><a href="packages.html#classic"><span class="dd-ic"><i class="fas fa-gem"></i></span>الكلاسيكية</a></li>
+          <li><a href="packages.html#daycare"><span class="dd-ic"><i class="fas fa-sun"></i></span>باقة اليوم</a></li>
+        </ul>
+      </li>
+      <li><a href="facilities.html"><i class="fas fa-building nav-ic"></i>المرافق</a></li>
+      <li class="has-dd">
+        <a href="grooming.html"><i class="fas fa-cut nav-ic"></i>العناية<i class="fas fa-chevron-down ddarrow"></i></a>
+        <ul class="dd-menu">
+          <li><a href="grooming.html"><span class="dd-ic"><i class="fas fa-shower"></i></span>الحلاقة</a></li>
+          <li><a href="veterinary.html"><span class="dd-ic"><i class="fas fa-stethoscope"></i></span>البيطرية</a></li>
+          <li><a href="training.html"><span class="dd-ic"><i class="fas fa-dumbbell"></i></span>التدريب</a></li>
+        </ul>
+      </li>
+      <li><a href="gallery.html"><i class="fas fa-images nav-ic"></i>المعرض</a></li>
+      <li><a href="videos.html"><i class="fas fa-video nav-ic"></i>الفيديوهات</a></li>
+      <li><a href="map.html"><i class="fas fa-map-marker-alt nav-ic"></i>الموقع</a></li>
+      <li><a href="faq.html"><i class="fas fa-question-circle nav-ic"></i>FAQ</a></li>
+      <li><a href="contact.html"><i class="fas fa-envelope nav-ic"></i>تواصل</a></li>
+      <li class="mob-cta"><a href="booking.html" class="nav-book-btn"><i class="fas fa-calendar-check"></i>احجز الآن</a></li>
+    </ul>
+
+    <button class="nav-settings-btn" id="settBtn" title="الإعدادات"><i class="fas fa-cog"></i></button>
+    <div class="nav-cta"><a href="booking.html" class="nav-book-btn"><i class="fas fa-calendar-check"></i>احجز الآن</a></div>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <span class="sec-label"><i class="fas fa-map-marker-alt"></i>موقعنا</span>
+  <h1 class="sec-title" data-reveal>ابحث عنا بسهولة</h1>
+  <p class="sec-desc" data-reveal data-d="2">Causeway Bay، هونج كونج</p>
+  <div class="breadcrumb" data-reveal data-d="3">
+    <a href="index.html">الرئيسية</a>
+    <span class="sep"><i class="fas fa-chevron-left" style="font-size:.52rem"></i></span>
+    <span style="color:var(--txt-m)">موقعنا</span>
+  </div>
+</section>
+
+<div class="section" style="padding-top:1rem">
+  <!-- Action buttons -->
+  <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem" data-reveal>
+    <button id="btnGoogleMaps" class="btn btn-gold"><i class="fab fa-google"></i>Google Maps</button>
+    <button id="btnWaze" class="btn btn-outline"><i class="fas fa-route"></i>Waze</button>
+    <button id="btnCenter" class="btn btn-ghost"><i class="fas fa-crosshairs"></i>مركز الخريطة</button>
+    <button id="btn3d" class="btn btn-ghost"><i class="fas fa-cube"></i>عرض زوايا</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 320px;gap:1.5rem;align-items:start">
+    <div data-reveal>
+      <div class="map-container">
+        <div id="map"></div>
+      </div>
+      <div style="margin-top:.8rem;display:flex;align-items:center;gap:.6rem;font-size:.74rem;color:var(--txt-d)">
+        <div style="width:12px;height:12px;background:linear-gradient(135deg,#c8a27b,#d4af37);border-radius:50%;flex-shrink:0"></div>Loving Homes المقر الرئيسي
+        <div style="width:12px;height:12px;background:#22c55e;border-radius:50%;flex-shrink:0;margin-right:.5rem"></div>مرافق قريبة
+        <div style="width:24px;height:2px;border-top:2px dashed rgba(200,162,123,.5);flex-shrink:0;margin-right:.5rem"></div>نطاق الخدمة (500م)
+      </div>
+    </div>
+
+    <div class="map-sidebar">
+      <div class="card info-card" data-reveal data-d="1">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+          <h3 style="font-weight:700;font-size:.95rem">معلومات الموقع</h3>
+          <span class="open-badge"><span class="open-dot"></span>مفتوح الآن</span>
+        </div>
+        <div class="info-row"><i class="fas fa-map-marker-alt"></i><span>Causeway Bay، Wan Chai، هونج كونج</span></div>
+        <div class="info-row"><i class="fas fa-phone"></i><a href="tel:+85221234567">+852 2123 4567</a></div>
+        <div class="info-row"><i class="fab fa-whatsapp" style="color:#25d366"></i><a href="https://wa.me/85291234567">واتساب مباشر</a></div>
+        <div class="info-row"><i class="fas fa-envelope"></i><a href="mailto:info@lovinghomes.hk">info@lovinghomes.hk</a></div>
+        <div class="info-row"><i class="fas fa-clock"></i>24/7 — كل أيام الأسبوع</div>
+      </div>
+
+      <div class="card" style="padding:1.8rem" data-reveal data-d="2">
+        <h4 style="font-weight:700;font-size:.88rem;margin-bottom:1rem;color:var(--gold)">ساعات العمل</h4>
+        <div class="hours-row"><span class="hours-day">السبت — الخميس</span><span class="hours-time">24 ساعة</span></div>
+        <div class="hours-row"><span class="hours-day">الجمعة</span><span class="hours-time">24 ساعة</span></div>
+        <div class="hours-row" style="border:none;padding-top:.6rem"><span style="font-size:.72rem;color:#22c55e;font-weight:600">🚨 الطوارئ البيطرية: 24/7</span></div>
+      </div>
+
+      <div class="card transport-card" data-reveal data-d="3">
+        <h4 style="font-weight:700;font-size:.88rem;margin-bottom:1rem;color:var(--gold)">كيف تصل إلينا</h4>
+        <div class="trans-option"><div class="trans-icon"><i class="fas fa-car"></i></div><div><div style="font-weight:600;font-size:.82rem">بالسيارة</div><div style="color:var(--txt-d);font-size:.75rem">Causeway Bay، هونج كونج</div></div></div>
+        <div class="trans-option"><div class="trans-icon"><i class="fas fa-shuttle-van"></i></div><div><div style="font-weight:600;font-size:.82rem">توصيل مجاني</div><div style="color:var(--txt-d);font-size:.75rem">نصلك من منزلك مباشرة</div></div></div>
+        <div class="trans-option"><div class="trans-icon"><i class="fas fa-parking"></i></div><div><div style="font-weight:600;font-size:.82rem">مواقف مجانية</div><div style="color:var(--txt-d);font-size:.75rem">50+ موقف أمام المبنى</div></div></div>
+        <a href="https://wa.me/85291234567" class="btn btn-gold" style="width:100%;justify-content:center;margin-top:1.1rem;font-size:.82rem"><i class="fab fa-whatsapp"></i>احصل على رابط التوجيه</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo-row"><div class="foot-paw">🐾</div><div><div class="foot-site-name">Loving Homes</div><div class="foot-sub">منتجع الحيوانات الأليفة</div></div></div>
+      <p class="foot-desc">رعاية متخصصة 24/7 في بيئة آمنة وفاخرة.</p>
+      <div class="social-row">
+        <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://wa.me/85291234567" class="soc-btn"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div><div class="foot-col"><h4>روابط</h4><ul class="foot-links">
+      <li><a href="index.html"><i class="fas fa-chevron-left"></i>الرئيسية</a></li>
+      <li><a href="about.html"><i class="fas fa-chevron-left"></i>من نحن</a></li>
+      <li><a href="services.html"><i class="fas fa-chevron-left"></i>الخدمات</a></li>
+      <li><a href="packages.html"><i class="fas fa-chevron-left"></i>الحزم</a></li>
+      <li><a href="map.html"><i class="fas fa-chevron-left"></i>موقعنا</a></li>
+      <li><a href="videos.html"><i class="fas fa-chevron-left"></i>الفيديوهات</a></li>
+    </ul></div></div>
+    <div><div class="foot-col"><h4>خدماتنا</h4><ul class="foot-links">
+      <li><a href="grooming.html"><i class="fas fa-chevron-left"></i>الحلاقة</a></li>
+      <li><a href="veterinary.html"><i class="fas fa-chevron-left"></i>البيطرية</a></li>
+      <li><a href="training.html"><i class="fas fa-chevron-left"></i>التدريب</a></li>
+      <li><a href="facilities.html"><i class="fas fa-chevron-left"></i>المرافق</a></li>
+    </ul></div></div>
+    <div><div class="foot-col"><h4>تواصل</h4><ul class="foot-contact">
+      <li><i class="fas fa-phone"></i><a href="tel:+85221234567">+852 2123 4567</a></li>
+      <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/85291234567">واتساب</a></li>
+      <li><i class="fas fa-map-marker-alt"></i>Causeway Bay، هونج كونج</li>
+      <li><i class="fas fa-clock"></i>مفتوح 24/7</li>
+    </ul></div></div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 Loving Homes — جميع الحقوق محفوظة</span>
+    <span><a href="map.html">موقعنا</a> | <a href="faq.html">FAQ</a> | <a href="booking.html">احجز</a></span>
+  </div>
+</footer>
+
+
+<a href="https://wa.me/85291234567" class="wa-float" target="_blank"><div class="wa-ring"></div><i class="fab fa-whatsapp"></i></a>
+<div class="visitor-badge"><span class="vis-dot"></span><span id="visNum">12</span><span>زائر الآن</span></div>
+<button class="top-btn" id="topBtn"><i class="fas fa-arrow-up"></i></button>
+
+<script src="navbar.js" defer></script>
+<script src="app.js" defer></script>
+<script src="lang.js" defer></script>
+<script src="map.js" defer></script>
+</body></html>
+<style>
+.leaflet-popup-content-wrapper{background:rgba(14,20,32,.97)!important;border:1px solid rgba(200,162,123,.25)!important;border-radius:12px!important;box-shadow:0 16px 50px rgba(0,0,0,.65)!important;backdrop-filter:blur(16px)!important}
+.leaflet-popup-tip{background:rgba(14,20,32,.97)!important}
+.leaflet-control-zoom{border:1px solid rgba(200,162,123,.2)!important;border-radius:10px!important;overflow:hidden}
+.leaflet-control-zoom a{background:rgba(14,20,32,.9)!important;color:var(--gold)!important;border-bottom:1px solid rgba(200,162,123,.15)!important}
+.leaflet-control-zoom a:hover{background:rgba(200,162,123,.15)!important}
+@media(max-width:768px){div[style*="grid-template-columns:1fr 320px"]{grid-template-columns:1fr!important}}
+</style>

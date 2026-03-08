@@ -1,0 +1,13 @@
+/* ABOUT.CSS — Loving Homes V4 */
+.about-story{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;margin-bottom:5rem}
+.about-img{border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.about-img img{width:100%;height:420px;object-fit:cover}
+.story-nums{display:flex;gap:2rem;flex-wrap:wrap;margin-top:2rem}
+.sn-item .sn{font-size:2.1rem;font-weight:900;background:var(--g-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sn-item .sl{font-size:.76rem;color:var(--txt-d)}
+.team-card{padding:2rem;text-align:center}
+.team-avatar{width:82px;height:82px;border-radius:50%;object-fit:cover;margin:0 auto 1rem;border:2.5px solid var(--bdr)}
+.team-name{font-weight:700;font-size:.92rem;margin-bottom:.2rem}
+.team-role{color:var(--gold);font-size:.76rem;margin-bottom:.35rem}
+.team-exp{color:var(--txt-d);font-size:.74rem}
+@media(max-width:768px){.about-story{grid-template-columns:1fr}}

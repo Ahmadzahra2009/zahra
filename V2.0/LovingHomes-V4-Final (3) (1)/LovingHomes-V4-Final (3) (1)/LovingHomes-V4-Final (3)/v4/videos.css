@@ -1,0 +1,29 @@
+/* VIDEOS.CSS — Loving Homes V4 */
+.video-card{border-radius:var(--r-lg);overflow:hidden;background:var(--bg-card);border:1px solid var(--bdr);transition:var(--t);cursor:pointer}
+.video-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.5),var(--sh-gold)}
+.video-thumb{position:relative;overflow:hidden;aspect-ratio:16/9}
+.video-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease);filter:brightness(.82)}
+.video-card:hover .video-thumb img{transform:scale(1.05);filter:brightness(.65)}
+.yt-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.yt-btn{width:68px;height:68px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;box-shadow:0 8px 32px rgba(200,162,123,.45);transition:var(--t)}
+.video-card:hover .yt-btn{transform:scale(1.1);background:var(--gold-h)}
+.vid-duration{position:absolute;bottom:.6rem;left:.6rem;background:rgba(0,0,0,.75);color:#fff;font-size:.68rem;padding:.2rem .55rem;border-radius:4px;font-weight:600}
+.vid-cat{position:absolute;top:.6rem;right:.6rem;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.25rem .65rem;border-radius:var(--r-pill)}
+.cat-training{background:rgba(212,175,55,.22);color:#d4af37;border:1px solid rgba(212,175,55,.3)}
+.cat-grooming{background:rgba(200,162,123,.22);color:#c8a27b;border:1px solid rgba(200,162,123,.3)}
+.cat-play{background:rgba(0,229,255,.12);color:var(--neon);border:1px solid var(--neon-bdr)}
+.cat-resort{background:rgba(34,197,94,.12);color:#22c55e;border:1px solid rgba(34,197,94,.3)}
+.vid-meta{padding:1.3rem 1.4rem}
+.vid-title{font-weight:700;font-size:.94rem;margin-bottom:.38rem;transition:color .22s}
+.video-card:hover .vid-title{color:var(--gold)}
+.vid-desc{color:var(--txt-d);font-size:.78rem;line-height:1.7}
+.vid-views{color:var(--txt-d);font-size:.72rem;margin-top:.55rem;display:flex;align-items:center;gap:.4rem}
+
+/* Embed modal */
+.yt-modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);backdrop-filter:blur(20px);display:flex;align-items:center;justify-content:center;padding:1.5rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.yt-modal.open{opacity:1;pointer-events:all}
+.yt-box{width:100%;max-width:900px;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 40px 100px rgba(0,0,0,.85);transform:scale(.88);transition:transform .32s cubic-bezier(.4,0,.2,1);position:relative}
+.yt-modal.open .yt-box{transform:scale(1)}
+.yt-box iframe, .yt-box video{width:100%;aspect-ratio:16/9;border:none;display:block}
+.yt-close{position:absolute;top:-44px;right:0;width:36px;height:36px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50%;color:#fff;font-size:.9rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--t)}
+.yt-close:hover{background:rgba(255,255,255,.22)}

@@ -1,0 +1,12 @@
+/* TESTIMONIALS.CSS */
+.rating-box{background:var(--bg-card);border:1px solid var(--bdr);border-radius:var(--r-lg);padding:2.4rem;display:flex;gap:2.8rem;align-items:center;flex-wrap:wrap;max-width:660px;margin:0 auto 4rem}
+.rating-big{text-align:center;flex-shrink:0}
+.rating-num{font-size:4.2rem;font-weight:900;background:var(--g-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.rating-stars-big{color:var(--amber);font-size:1.25rem;margin:.3rem 0}
+.rating-total{color:var(--txt-d);font-size:.74rem}
+.rating-bars{flex:1;min-width:180px}
+.rb-row{display:flex;align-items:center;gap:.65rem;margin-bottom:.48rem}
+.rb-lbl{color:var(--txt-m);font-size:.76rem;min-width:22px}
+.rb-track{flex:1;background:rgba(255,255,255,.06);border-radius:50px;height:6px;overflow:hidden}
+.rb-fill{height:100%;background:var(--g-gold);border-radius:50px}
+.rb-pct{color:var(--txt-d);font-size:.72rem;min-width:28px;text-align:left}
